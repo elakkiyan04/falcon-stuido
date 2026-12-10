@@ -1,0 +1,34 @@
+:root {
+  /* Core Palette */
+  --color-navbar-bg: #494633;
+  --color-olive-primary: #302d1b;
+  --color-olive-secondary: #292719;
+  --color-black-bg: #101010;
+  --color-btn-primary: #89785b;
+  --color-btn-hover: #a2937b;
+  --color-text-heading: #e5d9c3;
+  --color-text-body: #d0cbc0;
+  --color-text-muted: #a39c8c;
+  --color-border: #625b49;
+
+  /* Derived Surfaces & Overlays */
+  --color-overlay-hero: rgba(16, 16, 16, 0.38);
+  --color-overlay-banner: rgba(16, 16, 16, 0.45);
+  --color-overlay-modal: rgba(10, 10, 8, 0.78);
+  --color-input-bg: rgba(16, 16, 16, 0.25);
+  --color-error: #e09f8f;
+
+  /* Typography */
+  --font-heading: var(--font-cormorant), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-montserrat), -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --navbar-height: 72px;
+  --radius-btn: 3px;
+
+  /* Motion */
+  --transition-fast: 200ms ease;
+  --transition-base: 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-slow: 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}

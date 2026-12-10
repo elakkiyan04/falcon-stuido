@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Falcon Studio">
+  <rect width="64" height="64" fill="#302D1B" />
+  <rect x="4" y="4" width="56" height="56" stroke="#89785B" stroke-width="1.2" />
+  <text
+    x="32"
+    y="40"
+    text-anchor="middle"
+    fill="#E5D9C3"
+    font-family="Georgia, 'Times New Roman', serif"
+    font-size="26"
+    font-weight="300"
+    letter-spacing="2"
+  >FS</text>
+</svg>

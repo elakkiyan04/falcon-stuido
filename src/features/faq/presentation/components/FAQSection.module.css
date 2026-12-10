@@ -1,0 +1,25 @@
+.section {
+  background-color: var(--color-olive-secondary);
+  padding: clamp(4.5rem, 8vw, 6.75rem) 0;
+  scroll-margin-top: var(--navbar-height);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: clamp(2.5rem, 5vw, 3.75rem);
+}
+
+.heading {
+  font-family: var(--font-heading);
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-text-heading);
+  line-height: 1.18;
+}
+
+.accordionWrapper {
+  max-width: 780px;
+  margin: 0 auto;
+}
