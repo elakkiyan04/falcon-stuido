@@ -14,6 +14,7 @@ import styles from './HeroSection.module.css';
 
 interface SlideCssVars extends CSSProperties {
   '--slide-pos-mobile': string;
+  '--slide-pos-tablet': string;
   '--slide-pos-desktop': string;
 }
 
@@ -37,6 +38,7 @@ export function HeroSection() {
           const isActive = index === activeIndex;
           const posVars: SlideCssVars = {
             '--slide-pos-mobile': slide.mobilePosition,
+            '--slide-pos-tablet': slide.tabletPosition,
             '--slide-pos-desktop': slide.desktopPosition,
           };
 
@@ -56,8 +58,8 @@ export function HeroSection() {
                 fill
                 priority={index === 0}
                 loading={index === 0 ? undefined : 'eager'}
-                quality={100}
-                sizes="(max-width: 640px) 100vw, 1024px"
+                quality={95}
+                sizes="100vw"
                 className={styles.slideImage}
                 style={posVars}
               />

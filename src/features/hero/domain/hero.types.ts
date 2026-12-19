@@ -3,5 +3,6 @@ export interface HeroSlide {
   src: string;
   alt: string;
   desktopPosition: string;
+  tabletPosition: string;
   mobilePosition: string;
 }

@@ -166,7 +166,7 @@
   }
 
   .slideImage {
-    object-position: var(--slide-pos-desktop, 35% 15%);
+    object-position: var(--slide-pos-tablet, 32% 18%);
   }
 
   .overlay {
@@ -212,6 +212,10 @@
 @media (min-width: 1024px) {
   .hero {
     height: clamp(580px, 78vh, 740px);
+  }
+
+  .slideImage {
+    object-position: var(--slide-pos-desktop, 35% 15%);
   }
 
   .contentGrid {
