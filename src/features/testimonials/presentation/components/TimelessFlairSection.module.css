@@ -2,11 +2,11 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  min-height: clamp(380px, 50vh, 480px);
+  min-height: 480px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  padding: clamp(5.5rem, 9vw, 7.5rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  padding: 16.5rem 0 3.25rem;
   overflow: hidden;
   background-color: var(--color-black-bg);
 }
@@ -19,18 +19,31 @@
 
 .backgroundImage {
   object-fit: cover;
-  object-position: center;
+  object-position: 42% 16%;
 }
 
 .overlay {
   position: absolute;
   inset: 0;
-  background: rgba(16, 16, 16, 0.56);
+  background: linear-gradient(
+    to top,
+    rgba(16, 16, 16, 0.88) 0%,
+    rgba(16, 16, 16, 0.56) 46%,
+    rgba(16, 16, 16, 0.08) 100%
+  );
 }
 
-.content {
+.contentGrid {
   position: relative;
   z-index: 2;
+  width: 100%;
+}
+
+.imageSpacer {
+  display: none;
+}
+
+.textBlock {
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -39,29 +52,65 @@
 
 .heading {
   font-family: var(--font-heading);
-  font-size: clamp(2rem, 4.5vw, 3.3rem);
+  font-size: clamp(1.9rem, 4.2vw, 3.3rem);
   font-weight: 300;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--color-text-heading);
   line-height: 1.15;
+  text-shadow: 0 2px 14px rgba(16, 16, 16, 0.4);
 }
 
-.quote {
-  margin: 1.35rem 0 0;
-  max-width: 560px;
+.description {
+  margin: 1.25rem 0 0;
+  max-width: 500px;
   font-family: var(--font-body);
   font-size: 0.875rem;
   font-weight: 400;
   line-height: 1.85;
   color: var(--color-text-body);
+  text-shadow: 0 1px 10px rgba(16, 16, 16, 0.45);
 }
 
-.attribution {
-  margin: 0.9rem 0 0;
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
+@media (min-width: 768px) {
+  .section {
+    min-height: clamp(400px, 52vh, 500px);
+    align-items: center;
+    padding: clamp(5.5rem, 9vw, 7.5rem) 0 clamp(4.5rem, 8vw, 6.5rem);
+  }
+
+  .backgroundImage {
+    object-position: 34% 22%;
+  }
+
+  .overlay {
+    background: linear-gradient(
+      to right,
+      rgba(16, 16, 16, 0.04) 0%,
+      rgba(16, 16, 16, 0.12) 44%,
+      rgba(16, 16, 16, 0.6) 68%,
+      rgba(16, 16, 16, 0.78) 100%
+    );
+  }
+
+  .contentGrid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .imageSpacer {
+    display: block;
+  }
+
+  .textBlock {
+    padding-left: 0.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .contentGrid {
+    grid-template-columns: 1.08fr 0.92fr;
+  }
 }

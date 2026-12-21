@@ -1,7 +1,6 @@
 export interface TimelessFlairContent {
   heading: string;
-  quote: string;
-  attribution: string;
+  description: string;
   backgroundSrc: string;
   backgroundAlt: string;
 }

@@ -1,11 +1,12 @@
 'use client';
 
 import type { CSSProperties } from 'react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import { motion, useReducedMotion } from 'framer-motion';
 import { siteConfig } from '@/config/site.config';
 import { Button } from '@/shared/components/Button';
 import { useBooking } from '@/features/booking';
+import type { HeroSlide } from '../../domain/hero.types';
 import { HERO_SLIDES } from '../../infrastructure/hero.data';
 import { useHeroSlider } from '../hooks/useHeroSlider';
 import { SliderControls } from './SliderControls';
@@ -16,6 +17,69 @@ interface SlideCssVars extends CSSProperties {
   '--slide-pos-mobile': string;
   '--slide-pos-tablet': string;
   '--slide-pos-desktop': string;
+}
+
+function ResponsiveHeroImage({ slide, index }: { slide: HeroSlide; index: number }) {
+  const posVars: SlideCssVars = {
+    '--slide-pos-mobile': slide.mobilePosition,
+    '--slide-pos-tablet': slide.tabletPosition,
+    '--slide-pos-desktop': slide.desktopPosition,
+  };
+
+  const isFirst = index === 0;
+
+  if (!slide.mobileSrc) {
+    return (
+      <Image
+        src={slide.src}
+        alt={slide.alt}
+        fill
+        priority={isFirst}
+        loading={isFirst ? undefined : 'eager'}
+        quality={95}
+        sizes="100vw"
+        className={styles.slideImage}
+        style={posVars}
+      />
+    );
+  }
+
+  const {
+    props: { srcSet: desktopSrcSet },
+  } = getImageProps({
+    src: slide.src,
+    alt: slide.alt,
+    fill: true,
+    priority: isFirst,
+    loading: isFirst ? undefined : 'eager',
+    quality: 95,
+    sizes: '100vw',
+  });
+
+  const {
+    props: { srcSet: mobileSrcSet, style: imgFillStyle, ...mobileRest },
+  } = getImageProps({
+    src: slide.mobileSrc,
+    alt: slide.alt,
+    fill: true,
+    priority: isFirst,
+    loading: isFirst ? undefined : 'eager',
+    quality: 95,
+    sizes: '100vw',
+  });
+
+  return (
+    <picture className={styles.picture}>
+      <source media="(min-width: 768px)" srcSet={desktopSrcSet} sizes="100vw" />
+      <source media="(max-width: 767px)" srcSet={mobileSrcSet} sizes="100vw" />
+      <img
+        {...mobileRest}
+        alt={slide.alt}
+        className={styles.slideImage}
+        style={{ ...imgFillStyle, ...posVars }}
+      />
+    </picture>
+  );
 }
 
 export function HeroSection() {
@@ -36,11 +100,6 @@ export function HeroSection() {
       <div className={styles.slidesContainer}>
         {HERO_SLIDES.map((slide, index) => {
           const isActive = index === activeIndex;
-          const posVars: SlideCssVars = {
-            '--slide-pos-mobile': slide.mobilePosition,
-            '--slide-pos-tablet': slide.tabletPosition,
-            '--slide-pos-desktop': slide.desktopPosition,
-          };
 
           return (
             <motion.div
@@ -52,17 +111,7 @@ export function HeroSection() {
               style={{ zIndex: isActive ? 2 : 1 }}
               aria-hidden={!isActive}
             >
-              <Image
-                src={slide.src}
-                alt={slide.alt}
-                fill
-                priority={index === 0}
-                loading={index === 0 ? undefined : 'eager'}
-                quality={95}
-                sizes="100vw"
-                className={styles.slideImage}
-                style={posVars}
-              />
+              <ResponsiveHeroImage slide={slide} index={index} />
             </motion.div>
           );
         })}

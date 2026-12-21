@@ -2,9 +2,8 @@ import type { TimelessFlairContent } from '../domain/testimonials.types';
 
 export const TIMELESS_FLAIR_CONTENT: TimelessFlairContent = {
   heading: '“TIMELESS FLAIR”',
-  quote:
-    'Placeholder client testimonial: It has been a joy to have Falcon Studio capture our milestones with such quiet artistry. Every photograph holds an intimate, timeless editorial quality we will treasure for years to come.',
-  attribution: 'Placeholder Client Review',
-  backgroundSrc: '/images/testimonials/timeless-flair.jpg',
-  backgroundAlt: 'Softly lit editorial wedding couple standing beside floral arches at dusk',
+  description:
+    'At Falcon Studio, we believe every moment deserves to be remembered beautifully. Through natural emotions, artistic compositions, and timeless photography, we turn your special moments into memories that last forever.',
+  backgroundSrc: '/images/testimonials/DSC02440 copy.jpg',
+  backgroundAlt: 'Smiling bride in a burnt-orange silk saree framed by lush green foliage at Falcon Studio',
 };

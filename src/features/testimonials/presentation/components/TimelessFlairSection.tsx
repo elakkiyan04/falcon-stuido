@@ -4,28 +4,30 @@ import styles from './TimelessFlairSection.module.css';
 
 export function TimelessFlairSection() {
   return (
-    <section aria-label="Client Impression" className={styles.section}>
+    <section aria-labelledby="timeless-flair-heading" className={styles.section}>
       <div className={styles.backgroundWrapper} aria-hidden="true">
         <Image
           src={TIMELESS_FLAIR_CONTENT.backgroundSrc}
           alt={TIMELESS_FLAIR_CONTENT.backgroundAlt}
           fill
+          quality={95}
           sizes="100vw"
           className={styles.backgroundImage}
         />
         <div className={styles.overlay} />
       </div>
 
-      <div className={`container-editorial ${styles.content}`}>
-        <h2 className={styles.heading} data-aos="fade-up">
-          {TIMELESS_FLAIR_CONTENT.heading}
-        </h2>
-        <blockquote className={styles.quote} data-aos="fade-up" data-aos-delay="100">
-          {TIMELESS_FLAIR_CONTENT.quote}
-        </blockquote>
-        <p className={styles.attribution} data-aos="fade-up" data-aos-delay="150">
-          — {TIMELESS_FLAIR_CONTENT.attribution}
-        </p>
+      <div className={`container-editorial ${styles.contentGrid}`}>
+        <div className={styles.imageSpacer} aria-hidden="true" />
+
+        <div className={styles.textBlock}>
+          <h2 id="timeless-flair-heading" className={styles.heading} data-aos="fade-up">
+            {TIMELESS_FLAIR_CONTENT.heading}
+          </h2>
+          <p className={styles.description} data-aos="fade-up" data-aos-delay="100">
+            {TIMELESS_FLAIR_CONTENT.description}
+          </p>
+        </div>
       </div>
     </section>
   );
